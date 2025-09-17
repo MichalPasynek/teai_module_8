@@ -1,4 +1,6 @@
 package pl.teai.teai_module_8.history;
 
-public interface WeatherHistoryRepo {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface WeatherHistoryRepository extends JpaRepository<WeatherHistory, Long> {
 }

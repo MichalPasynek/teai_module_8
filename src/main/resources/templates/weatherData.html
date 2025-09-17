@@ -2,24 +2,46 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Book info</title>
+    <title>Aplikacja pogodowa</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
 </head>
 <body>
 <div class="container main-content">
+    <nav>
+        <div class="row">
+            <div class="col-12">
+                <a href="/weatherData">Pogoda</a>
+                <a href="/notepadData">Notatnik</a>
+            </div>
+        </div>
+    </nav>
     <div class="row">
         <h1>Witamy w aplikacji pogodowej</h1>
-        <h2>Bieżąca pogoda dla: kształtuje się następująco:</h2>
+
+        <h2>Bieżąca pogoda dla lokalizacji latitude: <span th:text="${weatherInfo.getLatitude()}"></span> longitude:
+            <span th:text="${weatherInfo.getLongitude()}"></span> oraz strefy czasowej <span
+                    th:text="${weatherInfo.getTimezone()}"></span> kształtuje się następująco:</h2>
     </div>
     <div class="row row-cols-1 row-cols-md-3 g-4">
-        <div th:each="weatherInfo : ${weatherInfo}" class="col">
+        <div class="col">
+            <div class="bg-light">
+                <h5 class="card-title" th:text="${(weatherInfo.getCurrent().getTime())}"></h5>
+                <p class="card-text"><b>Temperatura:</b> <span
+                        th:text="${weatherInfo.getCurrent().getTemperature2m()}"></span></p>
+            </div>
+        </div>
+    </div>
+    <h3>Historyczne wpisy: </h3>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div th:each="weatherHistory : ${historyList}" class="col">
             <div class="card h-100 shadow">
                 <div class="card-body bg-light">
-                    <h5 class="card-title" th:text="${weatherInfo.g}"></h5>
-                    <p class="card-text"><b>Autor:</b> <span th:text="${book.getAuthor()}"></span></p>
-
+                    <h5 class="card-title" th:text="${weatherHistory.getId()}"></h5>
+                    <p class="card-text"><b>Godzina: </b> <span th:text="${weatherHistory.getHour_value()}"></span></p>
+                    <p class="card-text"><b>Temperatura: </b> <span th:text="${weatherHistory.getTemp_value()}"></span>
+                    </p>
                 </div>
             </div>
         </div>

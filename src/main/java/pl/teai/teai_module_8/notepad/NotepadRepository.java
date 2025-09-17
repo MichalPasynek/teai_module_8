@@ -1,4 +1,6 @@
 package pl.teai.teai_module_8.notepad;
 
-public interface NotepadRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface NotepadRepository extends JpaRepository<Notepad, Long> {
 }
